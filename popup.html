@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 320px; padding: 16px; margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #fff;
+    }
+    h3 {
+      margin: 0 0 4px; font-size: 16px; color: #e02e24;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h3::before { content: "⚡"; font-size: 18px; }
+    .sub {
+      font-size: 12px; color: #999; margin-bottom: 14px;
+      border-bottom: 1px solid #eee; padding-bottom: 8px;
+    }
+    .info-bar {
+      font-size: 12px; color: #666; margin-bottom: 12px;
+      padding: 8px; background: #f5f5f5; border-radius: 6px;
+      display: flex; justify-content: space-between;
+    }
+    .info-bar .count { color: #e02e24; font-weight: 600; }
+    .rule-section { margin-bottom: 14px; }
+    .rule-label {
+      font-size: 13px; font-weight: 500; color: #333; margin-bottom: 6px; display: block;
+    }
+    select, input {
+      width: 100%; padding: 8px 12px; border: 1px solid #ddd;
+      border-radius: 6px; font-size: 13px; font-family: inherit;
+    }
+    select:focus, input:focus {
+      outline: none; border-color: #e02e24;
+      box-shadow: 0 0 0 2px rgba(224,46,36,0.1);
+    }
+    .date-input-group { display: flex; gap: 8px; align-items: center; }
+    .date-input-group input { flex: 1; }
+    .date-input-group span { color: #666; font-size: 13px; }
+    .preview-box {
+      background: #f5f5f5; border-radius: 6px; padding: 10px;
+      margin: 12px 0; font-size: 12px; color: #666;
+    }
+    .preview-box strong { color: #e02e24; }
+    button {
+      width: 100%; padding: 10px; background: #e02e24; color: #fff;
+      border: none; border-radius: 6px; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    button:hover { background: #c52920; }
+    button:active { transform: scale(0.98); }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    #status {
+      margin-top: 10px; padding: 8px; border-radius: 6px;
+      font-size: 12px; text-align: center; display: none;
+    }
+    .status-success { background: #e8f5e9; color: #2e7d32; }
+    .status-error { background: #ffebee; color: #c62828; }
+    .status-info { background: #e3f2fd; color: #1565c0; }
+    #result {
+      margin-top: 8px; padding: 8px; border-radius: 6px;
+      font-size: 11px; max-height: 150px; overflow-y: auto;
+      white-space: pre-wrap; display: none;
+    }
+  </style>
+</head>
+<body>
+  <h3>批量修改预售时间</h3>
+  <div class="sub">在商品列表页勾选商品后使用</div>
+
+  <div class="info-bar">
+    <span>已勾选 <span class="count" id="selectedCount">-</span> 个商品</span>
+    <span id="refreshCount" style="cursor:pointer;color:#e02e24;">刷新</span>
+  </div>
+
+  <div class="rule-section">
+    <label class="rule-label">预售时间规则</label>
+    <select id="ruleType">
+      <option value="fixed">固定日期</option>
+      <option value="days">当前日期 + N 天</option>
+      <option value="weeks">当前日期 + N 周（周日23:59）</option>
+    </select>
+  </div>
+
+  <div class="rule-section" id="fixedDateGroup" style="display:none;">
+    <label class="rule-label">选择日期</label>
+    <input type="date" id="fixedDate">
+  </div>
+
+  <div class="rule-section" id="daysGroup" style="display:none;">
+    <label class="rule-label">天数偏移</label>
+    <div class="date-input-group">
+      <input type="number" id="daysOffset" value="7" min="1" max="30" step="1">
+      <span>天后</span>
+    </div>
+  </div>
+
+  <div class="rule-section" id="weeksGroup" style="display:none;">
+    <label class="rule-label">周数偏移</label>
+    <div class="date-input-group">
+      <input type="number" id="weeksOffset" value="1" min="1" max="4" step="1">
+      <span>周后（周日 23:59）</span>
+    </div>
+  </div>
+
+  <div class="preview-box" id="preview">
+    ⏰ 预售截止：<strong>--</strong>
+  </div>
+
+  <button id="executeBtn">▶ 开始批量修改</button>
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "拼多多批量修改预售时间",
+  "version": "1.0.0",
+  "description": "批量修改拼多多商品列表中的预售时间，支持自定义日期规则",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["*://mms.pinduoduo.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://mms.pinduoduo.com/goods/goods_list*", "*://mms.pinduoduo.com/goods/goods_add/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
